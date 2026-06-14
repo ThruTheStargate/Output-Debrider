@@ -1,7 +1,15 @@
+#Google Chat Debrider - Created by Kaia Aydelotte, 6.8.26
+'''Python file designed to strip and format the json files of previous messages 
+   exported from Google Takeout'''
+#Last updated 6.13.26
+
+
+#imports
 import json
 
 
-def format_message(message):
+#functions
+def formatMessage(message):
     output = []
 
     # Username
@@ -28,12 +36,12 @@ def format_message(message):
 
     output.append("")
     output.append("-" * 50)
-    output.append("")
+    #output.append("")
 
     return "\n".join(output)
 
 
-def convert_chat(json_file, output_file):
+def convertChat(json_file, output_file):
     with open(json_file, "r", encoding="utf-8") as file:
         data = json.load(file)
 
@@ -49,13 +57,14 @@ def convert_chat(json_file, output_file):
 
     with open(output_file, "w", encoding="utf-8") as file:
         for message in messages:
-            file.write(format_message(message))
+            file.write(formatMessage(message))
 
 
+#run program-----------------------------------------------------------------
 if __name__ == "__main__":
     source_file = input("JSON filename: ")
     output_file = input("Output TXT filename: ")
 
-    convert_chat(source_file, output_file)
+    convertChat(source_file, output_file)
 
     print("Conversion complete!")

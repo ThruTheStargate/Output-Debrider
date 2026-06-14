@@ -1,0 +1,51 @@
+INITIAL PROMPT:
+
+Chat - I want you to write a Python script that takes a JSON source file (computer generated output of a Google Chat between two users), removes everything but the usernames, message text and file names, including removing all the extraneous quotation marks, formats the usernames and messages into a readable format, and puts the new modified version of the text into a txt file. Part of formatting the messages into a readable format should be replacing the unicode characters like "\u0027" with their actual text equivalents. The following is a sample of the text inside the JSON file. 
+
+ {
+      "creator": {
+        "name": "Kaylee",
+        "email": "kaylee@gmail.com",
+        "user_type": "Human"
+      },
+      "created_date": "Wednesday, October 1, 2025 at 7:26:14 AM UTC",
+      "text": "I\u0027ve noticed that some of the dialogue swears (again, something to change later in edits)",
+      "topic_id": "G5iSUMfk8rU",
+      "message_id": "sr61giAAAAE/G5iSUMfk8rU/G5iSUMfk8rU"
+    },
+    {
+      "creator": {
+        "name": "Kaylee",
+        "email": "kaylee@gmail.com",
+        "user_type": "Human"
+      },
+      "created_date": "Wednesday, October 1, 2025 at 7:50:13 AM UTC",
+      "text": "Based on descriptions this is how I imagine everyone so far",
+      "attached_files": [
+        {
+          "original_name": "1000.jpg",
+          "export_name": "File-1000.jpg"
+        },
+        {
+          "original_name": "1001.jpg",
+          "export_name": "File-1001.jpg"
+        },
+        {
+          "original_name": "1002.jpg",
+          "export_name": "File-1002.jpg"
+        }
+      ],
+      "topic_id": "SgdbOXooFOs",
+      "message_id": "sr61giAAAAE/SgdbOXooFOs/SgdbOXooFOs"
+    },
+    {
+      "creator": {
+        "name": "Kaylee",
+        "email": "kaylee@gmail.com",
+        "user_type": "Human"
+      },
+      "created_date": "Wednesday, October 1, 2025 at 7:50:43 AM UTC",
+      "text": "Ryan is cute but Jace is HOT",
+      "topic_id": "jxxcYe8DRao",
+      "message_id": "sr61giAAAAE/jxxcYe8DRao/jxxcYe8DRao"
+    },
