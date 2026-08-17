@@ -64,18 +64,21 @@ def convertChat(json_file, output_file):
             createdDate = message.get("created_date", "")
 
             #...check if the day has changed...
-            #...or the username...
+            date = createdDate.split(", ", 1)[1].split(" at ")[0]
+            if date != previousDate:
+                file.write(f"\n~< {date} >~\n\n")  #(if so, add date header)
 
-            #...if the username has changed...
+            #...or the username. If the username has changed...
             if username != previousUsername:
                 #...add that to the message. 
-                file.write(f"{username}:")
+                file.write(f"{username}:\n")
 
             #...write out the message...
             file.write(formatMessage(message))
 
-            #...then remember this message's user/date for next loop
+            #...then remember this message's user/date for next loop!
             previousUsername = username
+            previousDate = date
 
 
 
