@@ -56,9 +56,9 @@ def convertChat(json_file, output_file):
     previousUsername = None
 
 
-    #!!! TEMPORARY BUG CATCH! !!!
+    '''!!! TEMPORARY BUG CATCH! !!!
     messageNumber = 0
-    #!!!                      !!! 
+    #!!!                      !!!'''
 
 
     #...then put all the messages in a file
@@ -66,19 +66,17 @@ def convertChat(json_file, output_file):
         for message in messages:
 
 
-            #!!! TEMPORARY BUG CATCH! !!!
+            '''!!! TEMPORARY BUG CATCH! !!!
             messageNumber += 1
-            #!!!                      !!!
+            #!!!                      !!!'''
 
 
             #get user and date from the current message...
             username = message.get("creator", {}).get("name", "Unknown User")
-            createdDate = message.get("created_date", "")
-
-            #...check if the day has changed...
-
-
-            #!!! TEMPORARY BUG CATCH! !!!
+            createdDate = message.get("created_date", "") or message.get("updated_date") # +++fix for Google Message versions bug+++
+            date = createdDate.split(", ", 1)[1].split(" at ")[0]
+            
+            '''!!! TEMPORARY BUG CATCH! !!!
             try:
                 date = createdDate.split(", ", 1)[1].split(" at ")[0]
             except IndexError:
@@ -91,7 +89,7 @@ def convertChat(json_file, output_file):
                 
                 """)
                 break
-            #!!!                      !!!
+            #!!!                      !!!'''
 
 
             if date != previousDate:
@@ -119,6 +117,12 @@ if __name__ == "__main__":
     #...let the user choose the name of the output file...
     output_file = input("Output TXT filename: ")
 
-    #...then call forth our function and produce!
+    '''
+    #....but make sure it ends with .txt!
+    if not output_file.endswith(".txt"):
+        output_file += ".txt"
+    '''
+
+    #After that, call forth our function and produce!
     convertChat(source_file, output_file)
     print("Conversion complete!")          #also tell the user when you are done
