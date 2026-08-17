@@ -71,10 +71,10 @@ def convertChat(json_file, output_file):
             #...or the username. If the username has changed...
             if username != previousUsername:
                 #...add that to the message. 
-                file.write(f"\n{username}:\n")     #+++Added \n behind username to make the output more readable <3
+                file.write(f"\n{username}:\n")
 
             #...write out the message...
-            file.write(formatMessage(message))
+            file.write(f"--{formatMessage(message)}")  #+++Turned this into an f-string for even MORE readability <3
 
             #...then remember this message's user/date for next loop!
             previousUsername = username
