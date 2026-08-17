@@ -14,7 +14,7 @@ def formatMessage(message):
 
     #retrieve the username and message text...
     username = message.get("creator", {}).get("name", "Unknown User")
-    text = message.get("text")
+    text = message.get("text") or ""
 
     #...then add them to the output
     output.append(f"{username}:")
