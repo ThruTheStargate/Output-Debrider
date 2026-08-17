@@ -47,58 +47,31 @@ def convertChat(json_file, output_file):
         messages = data["messages"]      #...still retrive. 
     else:                                #Otherwise, tell the program to complain to the manager
         raise ValueError("The JSON file does not contain a known output")
-    
-    if not isinstance(messages, list):   #If the JSON file is not a list, mention that too
+
+    #If the JSON file is not a list, mention that too
+    if not isinstance(messages, list):
         raise ValueError('The "messages" data is not formatted as a list.')
 
     #(variables for tracking previous messages. Set to None at outset)
     previousDate = None
     previousUsername = None
 
-
-    '''!!! TEMPORARY BUG CATCH! !!!
-    messageNumber = 0
-    #!!!                      !!!'''
-
-
     #...then put all the messages in a file
     with open(output_file, "w", encoding="utf-8") as file:
         for message in messages:
-
-
-            '''!!! TEMPORARY BUG CATCH! !!!
-            messageNumber += 1
-            #!!!                      !!!'''
-
-
             #get user and date from the current message...
             username = message.get("creator", {}).get("name", "Unknown User")
-            createdDate = message.get("created_date", "") or message.get("updated_date") # +++fix for Google Message versions bug+++
-            date = createdDate.split(", ", 1)[1].split(" at ")[0]
-            
-            '''!!! TEMPORARY BUG CATCH! !!!
-            try:
-                date = createdDate.split(", ", 1)[1].split(" at ")[0]
-            except IndexError:
-                print(f"""
-                
-                ERROR: Unexpected date format
-                Date: {repr(createdDate)}
-                Message: {repr(message)}
-                Message Number: {messageNumber}q
-                
-                """)
-                break
-            #!!!                      !!!'''
+            createdDate = message.get("created_date", "") or message.get("updated_date") #grab either original or edited timestamp...
+            date = createdDate.split(", ", 1)[1].split(" at ")[0]                        #...but just give us the day
 
-
+            #...check if the day has changed...
             if date != previousDate:
                 file.write(f"\n~< {date} >~\n\n")  #(if so, add date header)
 
             #...or the username. If the username has changed...
             if username != previousUsername:
                 #...add that to the message. 
-                file.write(f"{username}:\n")
+                file.write(f"\n{username}:\n")     #+++Added \n behind username to make the output more readable <3
 
             #...write out the message...
             file.write(formatMessage(message))
@@ -116,12 +89,6 @@ if __name__ == "__main__":
 
     #...let the user choose the name of the output file...
     output_file = input("Output TXT filename: ")
-
-    '''
-    #....but make sure it ends with .txt!
-    if not output_file.endswith(".txt"):
-        output_file += ".txt"
-    '''
 
     #After that, call forth our function and produce!
     convertChat(source_file, output_file)
