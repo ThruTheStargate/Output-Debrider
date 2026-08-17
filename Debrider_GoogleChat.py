@@ -55,9 +55,21 @@ def convertChat(json_file, output_file):
     previousDate = None
     previousUsername = None
 
+
+    #!!! TEMPORARY BUG CATCH! !!!
+    messageNumber = 0
+    #!!!                      !!! 
+
+
     #...then put all the messages in a file
     with open(output_file, "w", encoding="utf-8") as file:
         for message in messages:
+
+
+            #!!! TEMPORARY BUG CATCH! !!!
+            messageNumber += 1
+            #!!!                      !!!
+
 
             #get user and date from the current message...
             username = message.get("creator", {}).get("name", "Unknown User")
@@ -70,7 +82,14 @@ def convertChat(json_file, output_file):
             try:
                 date = createdDate.split(", ", 1)[1].split(" at ")[0]
             except IndexError:
-                print("ERROR: Unexpected date format\nDate: ", repr(createdDate), "\nMessage: ", repr(message))
+                print(f"""
+                
+                ERROR: Unexpected date format
+                Date: {repr(createdDate)}
+                Message: {repr(message)}
+                Message Number: {messageNumber}q
+                
+                """)
                 break
             #!!!                      !!!
 
