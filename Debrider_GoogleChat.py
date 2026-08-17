@@ -12,15 +12,11 @@ import json
 def formatMessage(message):
     output = []
 
-    #retrieve the username and message text...
-    username = message.get("creator", {}).get("name", "Unknown User")
+    #retrieve the message text and add it to the output...
     text = message.get("text") or ""
-
-    #...then add them to the output
-    output.append(f"{username}:")
     output.append(text)
 
-    #Check for any attached files, then add them if you have them
+    #...check for any attached files, then add them if you have them
     files = message.get("attached_files", [])
     if files:
         output.append("")
@@ -32,7 +28,6 @@ def formatMessage(message):
                 output.append(filename)
 
     #Add a little space for formatting sake...
-    output.append("-" * 50)
     output.append("")
 
     #...then return the now formatted message!
@@ -46,7 +41,6 @@ def convertChat(json_file, output_file):
 
     #...then retrieve the messages...
     messages = []
-
     if isinstance(data, list):           #if the JSON is a list of messages...
         messages = data                  #...retrieve
     elif "messages" in data:             #if messages are stored under a key...
@@ -57,10 +51,32 @@ def convertChat(json_file, output_file):
     if not isinstance(messages, list):   #If the JSON file is not a list, mention that too
         raise ValueError('The "messages" data is not formatted as a list.')
 
+    #(variables for tracking previous messages. Set to None at outset)
+    previousDate = None
+    previousUsername = None
+
     #...then put all the messages in a file
     with open(output_file, "w", encoding="utf-8") as file:
         for message in messages:
+
+            #get user and date from the current message...
+            username = message.get("creator", {}).get("name", "Unknown User")
+            createdDate = message.get("created_date", "")
+
+            #...check if the day has changed...
+            #...or the username...
+
+            #...if the username has changed...
+            if username != previousUsername:
+                #...add that to the message. 
+                file.write(f"{username}:")
+
+            #...write out the message...
             file.write(formatMessage(message))
+
+            #...then remember this message's user/date for next loop
+            previousUsername = username
+
 
 
 #run program-----------------------------------------------------------------
