@@ -64,7 +64,17 @@ def convertChat(json_file, output_file):
             createdDate = message.get("created_date", "")
 
             #...check if the day has changed...
-            date = createdDate.split(", ", 1)[1].split(" at ")[0]
+
+
+            #!!! TEMPORARY BUG CATCH! !!!
+            try:
+                date = createdDate.split(", ", 1)[1].split(" at ")[0]
+            except IndexError:
+                print("ERROR: Unexpected date format\nDate: ", repr(createdDate), "\nMessage: ", repr(message))
+                break
+            #!!!                      !!!
+
+
             if date != previousDate:
                 file.write(f"\n~< {date} >~\n\n")  #(if so, add date header)
 
