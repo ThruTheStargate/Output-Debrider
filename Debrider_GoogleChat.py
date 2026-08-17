@@ -12,18 +12,18 @@ import json
 def formatMessage(message):
     output = []
 
-    # Username
-    creator = message.get("creator", {})
-    name = creator.get("name", "Unknown User")
+    #retrieve the username
+    creator = message.get("creator", {}).get("name", "Unknown User")
+    #name = creator.get("name", "Unknown User")
 
     output.append(f"{name}:")
 
-    # Message text
+    #then the message text
     text = message.get("text")
     if text:
         output.append(text)
 
-    # Attached files
+    #and add any attached files
     files = message.get("attached_files", [])
     if files:
         output.append("")
@@ -62,7 +62,7 @@ def convertChat(json_file, output_file):
 
 #run program-----------------------------------------------------------------
 if __name__ == "__main__":
-    source_file = input("JSON filename: ")
+    source_file = "C:\Users\admin\Documents\Unsorted\Google Chat\Groups\DM sr61giAAAAE\messages.json"
     output_file = input("Output TXT filename: ")
 
     convertChat(source_file, output_file)
